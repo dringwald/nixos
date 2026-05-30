@@ -76,7 +76,6 @@
     curl
     nmap
     git
-    agenix
   ];
 
   # Virtualization (Docker & Libvirtd)
