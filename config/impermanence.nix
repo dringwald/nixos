@@ -4,7 +4,6 @@
 
   environment.persistence."/persist" = {
     directories = [
-      "/etc/nixos"
       "/var/lib/libvirt"
       "/var/lib/docker"
       "/var/lib/nixos"
