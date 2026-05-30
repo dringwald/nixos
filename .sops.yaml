@@ -1,0 +1,9 @@
+keys:
+  - &saulroad age1nrkkh2l0rkmh9pnvhx3kgy9dx2rg8m64z5lxrsla7dg7z0qdyelskyhsw4
+  - &framework age1d2c6anrlkasa533deaguw4qsddr624z47eytkuxy3jzz8gtspuwqmv7e33
+creation_rules:
+  - path_regex: secrets\.yaml$
+    key_groups:
+      - age:
+          - *saulroad
+          - *framework
