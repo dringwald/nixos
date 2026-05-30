@@ -1,9 +1,10 @@
 keys:
   - &saulroad age1nrkkh2l0rkmh9pnvhx3kgy9dx2rg8m64z5lxrsla7dg7z0qdyelskyhsw4
-  - &framework age1d2c6anrlkasa533deaguw4qsddr624z47eytkuxy3jzz8gtspuwqmv7e33
+  - &framework ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINn4e1BOv4fObAC8O8p6zUhXfAX5V99hrPgjkLIgVpxS
 creation_rules:
   - path_regex: secrets\.yaml$
     key_groups:
       - age:
           - *saulroad
+      - ssh:
           - *framework
