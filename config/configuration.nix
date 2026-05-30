@@ -50,13 +50,20 @@
   users.users.root = {
     hashedPassword = "!";
   };
+
+  age = {
+    identityPaths = ["/persist/etc/ssh/ssh_host_ed25519_key"];
+    secrets = {
+      userpassword.file = ../secrets/userpassword.age; 
+    };
+  };
   
   # Define a user account.
   users.users.david = {
     isNormalUser = true;
     description = "David";
     extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" ];
-    hashedPassword = "$6$1HsUI1JZ1K.E8JL0$gyGqUuu3kZGIJJqMbImD.zFOdhuRZNfCGodpSATkPH/iq3RMoxp7LMJMgY.A2KB8I62HdWcZsmeGMhbuiu36n0";
+    hashedPasswordFile = config.age.secrets.userpassword.path;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINn4e1BOv4fObAC8O8p6zUhXfAX5V99hrPgjkLIgVpxS Framework"
     ];
@@ -69,6 +76,7 @@
     curl
     nmap
     git
+    agenix
   ];
 
   # Virtualization (Docker & Libvirtd)
