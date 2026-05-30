@@ -8,8 +8,8 @@
       url = "github:nix-community/lanzaboote/v1.0.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    sops-nix = {
-      url = "github:Mic92/sops-nix";
+    agenix = {
+      url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -19,7 +19,7 @@
     nixpkgs, 
     impermanence, 
     lanzaboote, 
-    sops-nix, 
+    agenix, 
     ... 
   }@inputs: {
     nixosConfigurations.saulRoad = nixpkgs.lib.nixosSystem {
@@ -27,7 +27,7 @@
       modules = [
         impermanence.nixosModules.impermanence
 	lanzaboote.nixosModules.lanzaboote
-	sops-nix.nixosModules.sops
+	agenix.nixosModules.default
 	./config/impermanence.nix
         ./config/hardware-configuration.nix
         ./config/configuration.nix
