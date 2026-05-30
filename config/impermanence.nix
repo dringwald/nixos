@@ -4,7 +4,7 @@
 
   environment.persistence."/persist" = {
     directories = [
-      "/var/lib/libvirt"
+      "/var/lib/incus"
       "/var/lib/docker"
       "/var/lib/nixos"
       "/var/lib/sbctl"

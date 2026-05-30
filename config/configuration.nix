@@ -19,9 +19,13 @@
 
   networking = {
     hostName = "saulRoad"; 
-    useDHCP = true;
-    interfaces.eno1.useDHCP = true;
     wireless.enable = false;
+
+    # For Incus and Home Assistant -- dhcp needs to be on the bridge, and not on the interface
+    useDHCP = false;
+    bridges.br0.interfaces = [ "eno1" ];
+    interfaces.eno1.useDHCP = false;
+    interfaces.br0.useDHCP = true;
   };
 
   # Configure network connections interactively with nmcli or nmtui.
@@ -62,11 +66,17 @@
   users.users.david = {
     isNormalUser = true;
     description = "David";
-    extraGroups = [ "networkmanager" "wheel" "docker" "libvirtd" ];
+    extraGroups = [ "wheel" "docker" "incus-admin" ];
     hashedPasswordFile = config.age.secrets.userpassword.path;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINn4e1BOv4fObAC8O8p6zUhXfAX5V99hrPgjkLIgVpxS Framework"
     ];
+  };
+
+  environment.shellAliases = {
+    _rebuild = "sudo nixos-rebuild switch --flake";
+    _up = "docker compose up -d";
+    _down = "docker compose down";
   };
 
   environment.systemPackages = with pkgs; [
@@ -76,12 +86,19 @@
     curl
     nmap
     git
+
+    usbutils #lsusb
   ];
 
   # Virtualization (Docker & Libvirtd)
-  virtualisation.docker.enable = true;
-  virtualisation.libvirtd.enable = true;
-  programs.virt-manager.enable = true;
+  virtualisation = {
+    docker.enable = true;
+    incus = {
+      enable = true;
+      ui.enable = true;
+    };
+  };
+  networking.nftables.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
