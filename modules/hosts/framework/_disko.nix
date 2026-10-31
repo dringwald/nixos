@@ -7,7 +7,7 @@ in
 {
   disko.devices.disk.main = {
     type = "disk";
-    # Placeholder: set to the internal NVMe's /dev/disk/by-id path during install (INSTALL.md)
+    # Placeholder: set to the 2280 drive's /dev/disk/by-id path during install (INSTALL.md)
     device = "/dev/disk/by-id/REPLACE-ME";
     content = {
       type = "gpt";
