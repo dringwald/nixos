@@ -10,7 +10,6 @@
 
     # Clear root on each boot
     boot.initrd.systemd = {
-      enable = true;
       services.rollback = {
         description = "Rollback BTRFS root subvolume to pristine state";
         wantedBy = ["initrd.target"];
