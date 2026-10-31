@@ -8,4 +8,5 @@ let
 in
 {
   "userpassword.age".publicKeys = users ++ systems;
+  "cloudflare_api_key.age".publicKeys = users ++ systems;
 }
