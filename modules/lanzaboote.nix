@@ -9,6 +9,7 @@
       boot.lanzaboote = {
         enable = true;
         pkiBundle = "/var/lib/sbctl";
+        configurationLimit = 10;
       };
 
       environment.persistence."/persist".directories = [ "/var/lib/sbctl" ];

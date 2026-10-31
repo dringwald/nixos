@@ -24,16 +24,24 @@
         "nix-command"
         "flakes"
       ];
+      nix.gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 30d";
+      };
+      services.btrfs.autoScrub.enable = true;
 
+      programs.vim = {
+        enable = true;
+        defaultEditor = true;
+      };
       environment.shellAliases._rebuild = "sudo nixos-rebuild switch --flake";
       environment.systemPackages = with pkgs; [
-        vim
         wget
         curl
         nmap
         git
         uv
-        claude-code
         usbutils # lsusb
         inputs.claude-code.packages.${stdenv.hostPlatform.system}.default
       ];
