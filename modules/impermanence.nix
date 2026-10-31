@@ -10,7 +10,11 @@
       imports = [ inputs.impermanence.nixosModules.impermanence ];
 
       environment.persistence."/persist" = {
-        directories = [ "/var/lib/nixos" ];
+        hideMounts = true;
+        directories = [
+          "/var/lib/nixos"
+          "/var/lib/systemd/timers"
+        ];
         files = [ "/etc/machine-id" ];
       };
 
