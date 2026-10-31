@@ -94,6 +94,7 @@
         claudebox = "incus exec claudebox -- su - david";
       };
 
+      age.secrets.ups_password.file = ../../../secrets/ups_password.age;
       power.ups = {
         enable = true;
         mode = "netserver";
@@ -109,7 +110,7 @@
           }
         ];
         users.nut-admin = {
-          passwordFile = "/persist/ups-password.txt";
+          passwordFile = config.age.secrets.ups_password.path;
           upsmon = "primary";
         };
         upsmon = {
@@ -118,7 +119,6 @@
             powerValue = 1;
             system = "myups@localhost";
             user = "nut-admin";
-            passwordFile = "/persist/ups-password.txt";
             type = "primary";
           };
         };

@@ -9,4 +9,5 @@ in
 {
   "userpassword.age".publicKeys = users ++ systems;
   "cloudflare_api_key.age".publicKeys = users ++ systems;
+  "ups_password.age".publicKeys = users ++ systems;
 }
