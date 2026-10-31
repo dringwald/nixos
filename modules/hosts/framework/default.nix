@@ -1,0 +1,76 @@
+{ config, inputs, ... }:
+let
+  hm = config.flake.modules.homeManager;
+in
+{
+  flake.nixosConfigurations.framework = inputs.nixpkgs.lib.nixosSystem {
+    modules = with config.flake.modules.nixos; [
+      base
+      framework
+      desktop
+      dev
+      gaming
+      winapps
+    ];
+  };
+
+  flake.modules.nixos.framework = {
+    imports = [
+      inputs.disko.nixosModules.disko
+      inputs.nixos-hardware.nixosModules.framework-16-7040-amd
+      inputs.home-manager.nixosModules.home-manager
+      ./_disko.nix
+      ./_hardware.nix
+    ];
+
+    networking.hostName = "framework";
+
+    # Secure Boot keys are generated and enrolled on first boot
+    boot.lanzaboote = {
+      autoGenerateKeys.enable = true;
+      autoEnrollKeys = {
+        enable = true;
+        autoReboot = true;
+        includeFirmwareBuiltinKeys = true;
+      };
+    };
+
+    # Disk swapfile in @swap (see _disko.nix) is for hibernation; zram handles everyday swapping
+    zramSwap.enable = true;
+    services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
+    systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
+    services.upower.criticalPowerAction = "Hibernate";
+
+    # Fingerprint unlocks sudo; Noctalia's lock screen talks to fprintd itself
+    services.fprintd.enablePam = false;
+    security.pam.services.sudo.fprintAuth = true;
+
+    environment.persistence."/persist".directories = [
+      {
+        directory = "/var/lib/fprint";
+        mode = "0700";
+      }
+      "/var/lib/fwupd"
+      "/var/lib/power-profiles-daemon"
+      "/var/lib/systemd/backlight"
+    ];
+
+    home-manager = {
+      useGlobalPkgs = true;
+      useUserPackages = true;
+      backupFileExtension = "hm-backup";
+      users.david = {
+        imports = with hm; [
+          base
+          desktop
+          dev
+          gaming
+          winapps
+        ];
+        home.stateVersion = "26.11";
+      };
+    };
+
+    system.stateVersion = "26.11";
+  };
+}
