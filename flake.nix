@@ -1,8 +1,13 @@
 {
-  description = "Saul Road server flake configuration";
+  description = "NixOS configurations for David's machines";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+    import-tree.url = "github:denful/import-tree";
     impermanence.url = "github:nix-community/impermanence";
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.0.0";
@@ -22,36 +27,5 @@
     };
   };
 
-  outputs = { 
-    self, 
-    nixpkgs, 
-    impermanence, 
-    lanzaboote, 
-    agenix, 
-    disko,
-    claude-code,
-    ... 
-  }@inputs: {
-    nixosConfigurations = {
-      saulRoad = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux"; 
-        modules = [
-          impermanence.nixosModules.impermanence
-	  lanzaboote.nixosModules.lanzaboote
-  
-	  agenix.nixosModules.default
-	  {
-            environment.systemPackages = [
-              agenix.packages.x86_64-linux.default
-              claude-code.packages.x86_64-linux.default
-            ];
-          }
-  
-	  ./config/impermanence.nix
-          ./config/hardware-configuration.nix
-          ./config/configuration.nix
-        ];
-      };
-    };
-  };
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 }
