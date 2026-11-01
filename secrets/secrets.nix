@@ -5,12 +5,13 @@ let
 
   # Host keys (/persist/etc/ssh/ssh_host_ed25519_key.pub)
   saulRoad = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHAa5c5XzIU37ZiT00rtt6t5hmySztQ6YC7zSFR9N9i+ root@saulRoad";
-  # framework = "ssh-ed25519 ... root@framework"; # added during install, see modules/hosts/framework/INSTALL.md
+  framework = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINJ+Jv6xMpHrAOSFuELfiRTAJ15ob5NwT631PoSTI12V root@framework";
 in
 {
   "userpassword.age".publicKeys = [
     david
     saulRoad
+    framework
   ];
   "cloudflare_api_key.age".publicKeys = [
     david
@@ -20,5 +21,8 @@ in
     david
     saulRoad
   ];
-  "winapps_rdp_password.age".publicKeys = [ david ];
+  "winapps_rdp_password.age".publicKeys = [ 
+    david
+    framework
+  ];
 }

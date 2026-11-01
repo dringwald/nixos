@@ -8,7 +8,7 @@ in
   disko.devices.disk.main = {
     type = "disk";
     # Placeholder: set to the 2280 drive's /dev/disk/by-id path during install (INSTALL.md)
-    device = "/dev/disk/by-id/REPLACE-ME";
+    device = "/dev/disk/by-id/nvme-SHPP41-2000GM_ASCBN54621230BT4L";
     content = {
       type = "gpt";
       partitions = {
