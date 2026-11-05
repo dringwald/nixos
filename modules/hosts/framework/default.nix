@@ -45,7 +45,11 @@ in
     services.fprintd.enablePam = false;
     security.pam.services.sudo.fprintAuth = true;
 
+    # Authorizes Thunderbolt/USB4 devices (the eGPU dock) once enrolled with `boltctl enroll`
+    services.hardware.bolt.enable = true;
+
     environment.persistence."/persist".directories = [
+      "/var/lib/boltd"
       {
         directory = "/var/lib/fprint";
         mode = "0700";
