@@ -10,6 +10,7 @@
         enable = true;
         pkiBundle = "/var/lib/sbctl";
         configurationLimit = 10;
+        settings.reboot-for-bitlocker = true;
       };
 
       environment.persistence."/persist".directories = [ "/var/lib/sbctl" ];

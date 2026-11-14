@@ -56,7 +56,6 @@ in
       }
       "/var/lib/fwupd"
       "/var/lib/power-profiles-daemon"
-      "/var/lib/systemd/backlight"
     ];
 
     home-manager = {

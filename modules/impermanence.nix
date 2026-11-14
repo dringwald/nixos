@@ -13,7 +13,9 @@
         hideMounts = true;
         directories = [
           "/var/lib/nixos"
-          "/var/lib/systemd/timers"
+          # Timer stamps, backlight, random seed and the systemd-creds key (credential.secret).
+          # systemd won't read that key through a symlink, so persist the whole directory.
+          "/var/lib/systemd"
         ];
         files = [ "/etc/machine-id" ];
       };

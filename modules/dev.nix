@@ -8,6 +8,7 @@
         # Claude Code's sandbox
         bubblewrap
         socat
+        nodejs 
       ];
     };
 
