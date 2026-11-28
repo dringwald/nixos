@@ -3,7 +3,7 @@
 Flake for David's machines, tracking nixos-unstable:
 
 - `saulRoad`: headless home server (HP EliteDesk 800 G5 Mini). Runs Incus, Docker, NUT and Cloudflare DDNS.
-- `framework`: Framework 16 laptop (Ryzen 7 7840HS). LUKS, hibernation, niri + Noctalia, home-manager, Steam, WinApps. Reinstalling or setting up a new disk: follow `modules/hosts/framework/INSTALL.md`.
+- `framework`: Framework 16 laptop (Ryzen 7 7840HS). LUKS, hibernation, Umbriel + Noctalia, home-manager, Steam, WinApps. Reinstalling or setting up a new disk: follow `modules/hosts/framework/INSTALL.md`.
 
 ## Layout
 
@@ -32,7 +32,7 @@ A change is done when every host in `modules/hosts/` evaluates:
 
     nix eval --raw .#nixosConfigurations.<host>.config.system.build.toplevel.drvPath
 
-Flakes only see files git tracks, so `git add` new files first. In the claudebox container, Nix is a rootless static binary in `~/.local/bin` with its store in `~/.local/share/nix/root`. It evaluates and fetches from the binary cache, but can't build (no sandbox namespaces). To test a config file, fetch the tool and run its validator, e.g. `nix shell .#nixosConfigurations.framework.pkgs.niri -c niri validate -c modules/desktop/niri.kdl`.
+Flakes only see files git tracks, so `git add` new files first. In the claudebox container, Nix is a rootless static binary in `~/.local/bin` with its store in `~/.local/share/nix/root`. It evaluates and fetches from the binary cache, but can't build (no sandbox namespaces). To test a config file, fetch the tool and run its validator, e.g. `nix shell .#nixosConfigurations.framework.pkgs.umbriel -c umbriel config validate -c modules/desktop/umbriel.toml`.
 
 ## Deploying
 
@@ -42,7 +42,7 @@ The user deploys on the target host with `_rebuild <repo>` (alias for `sudo nixo
 
 - The rollback service runs after `systemd-hibernate-resume.service`. Wiping `@root` before a hibernated laptop resumes corrupts its filesystem, so that ordering stays.
 - Noctalia settings changed in its own UI go to `~/.local/state/noctalia/settings.toml` and override the Nix-set `config.toml`.
-- On the laptop, `~/.config/niri/config.kdl` links to `~/dev/nixos/modules/desktop/niri.kdl`, so edits apply live without a rebuild.
+- On the laptop, `~/.config/umbriel/config.toml` links to `~/dev/nixos/modules/desktop/umbriel.toml`, so edits apply live without a rebuild.
 - Claude Code on the laptop runs with `CLAUDE_CONFIG_DIR=~/.claude`, which keeps `.claude.json` inside the persisted folder.
 
 ## Conventions

@@ -90,7 +90,7 @@ Reboot and remove the USB stick.
 ## 3. First boot
 
 1. Enter the LUKS passphrase. lanzaboote generates Secure Boot keys, prepares them for enrollment (with Microsoft's and the firmware's built-in keys) and reboots. On the next boot the firmware takes the keys and Secure Boot is on. Expect to type the passphrase each time.
-2. Log in at tuigreet with your usual password.
+2. Log in at Noctalia Greeter with your usual password.
 3. Check `bootctl status` shows Secure Boot enabled.
 4. Commit and push the host key change from `~/dev/nixos`.
 5. Run `fprintd-enroll` (fingerprint works for sudo and the lock screen), connect Wi-Fi from Noctalia (Mod+S), run `gh auth login`, and sign in to Bitwarden.

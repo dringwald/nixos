@@ -48,6 +48,7 @@
 
       # uv support
       environment.localBinInPath = true;
+
       programs.nix-ld = {
         enable = true;
         libraries = with pkgs; [

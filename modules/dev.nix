@@ -3,12 +3,13 @@
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
-        ghostty
         zed-editor
+	commitizen
+	prek
         # Claude Code's sandbox
         bubblewrap
         socat
-        nodejs 
+        nodejs
       ];
     };
 
@@ -48,6 +49,7 @@
         ".config/gh"
         ".config/zed"
         ".local/share/zed"
+        ".local/share/uv"
       ];
     };
 }
