@@ -44,6 +44,23 @@
         trustedInterfaces = [ "virbr0" ];
       };
 
+      # SSH for the VM only: port 22 stays closed except on the trusted virbr0
+      services.openssh = {
+        enable = true;
+        openFirewall = false;
+        hostKeys = [
+          {
+            path = "/persist/etc/ssh/ssh_host_ed25519_key";
+            type = "ed25519";
+          }
+        ];
+        settings = {
+          PasswordAuthentication = false;
+          KbdInteractiveAuthentication = false;
+          PermitRootLogin = "no";
+        };
+      };
+
       environment.persistence."/persist".directories = [ "/var/lib/libvirt" ];
       # New VM disk images skip btrfs copy-on-write
       systemd.tmpfiles.rules = [
@@ -60,8 +77,11 @@
         RDP_USER="david"
         RDP_ASKPASS="bash -c 'cat ${osConfig.age.secrets.winapps_rdp_password.path}'"
         RDP_FLAGS="/cert:ignore /nego"
+        RDP_IP="192.168.122.225"
         WAFLAVOR="libvirt"
         APP_SCAN_TIMEOUT=120
+        MULTIMON="true"
+        VM_NAME="LocalWindows"
         '';
 
       home.persistence."/persist".directories = [

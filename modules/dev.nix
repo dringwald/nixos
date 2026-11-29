@@ -11,6 +11,14 @@
         socat
         nodejs
       ];
+
+      # Daemon starts on first use of the docker socket, not at boot
+      virtualisation.docker = {
+        enable = true;
+        enableOnBoot = false;
+      };
+      users.users.david.extraGroups = [ "docker" ];
+      environment.persistence."/persist".directories = [ "/var/lib/docker" ];
     };
 
   flake.modules.homeManager.dev =

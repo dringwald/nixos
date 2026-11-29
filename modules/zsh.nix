@@ -21,8 +21,6 @@
       programs.fzf.enable = true;
       programs.zsh = {
         enable = true;
-        # fzf-tab loads after compinit (570) and before autosuggestions (700) wrap the widgets
-        initContent = lib.mkOrder 600 "source ${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh";
         history.path = osConfig.programs.zsh.histFile;
         autosuggestion.enable = true;
         syntaxHighlighting.enable = true;
