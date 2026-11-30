@@ -79,6 +79,8 @@ in
           winapps
         ];
         home.stateVersion = "26.11";
+        # HM master lags nixos-unstable's version bump; both track unstable, so the mismatch is expected
+        home.enableNixpkgsReleaseCheck = false;
       };
     };
 
