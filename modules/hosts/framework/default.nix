@@ -35,6 +35,14 @@ in
       };
     };
 
+    # Graphical boot splash (default bgrt theme); also draws the LUKS prompt, hides kernel text
+    boot.plymouth.enable = true;
+    boot.consoleLogLevel = 3;
+    boot.kernelParams = [
+      "quiet"
+      "udev.log_level=3"
+    ];
+
     # Disk swapfile in @swap (see _disko.nix) is for hibernation; zram handles everyday swapping
     zramSwap.enable = true;
     services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
