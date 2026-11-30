@@ -5,6 +5,7 @@
     modules = with config.flake.modules.nixos; [
       base
       saulRoad
+      server
     ];
   };
 
@@ -41,37 +42,15 @@
       # Intel AMT Serial over lan support
       boot.kernelParams = [ "console=ttyS0,115200n8" ];
 
-      services.openssh = {
-        enable = true;
-        settings = {
-          PasswordAuthentication = false;
-          KbdInteractiveAuthentication = false;
-          PermitRootLogin = "prohibit-password";
-        };
-      };
+      users.users.david.extraGroups = [
+        "docker"
+        "incus-admin"
+      ];
 
-      users.users.david = {
-        extraGroups = [
-          "docker"
-          "incus-admin"
-        ];
-        openssh.authorizedKeys.keys = [
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINn4e1BOv4fObAC8O8p6zUhXfAX5V99hrPgjkLIgVpxS Framework"
-        ];
-      };
-
-      environment.persistence."/persist" = {
-        directories = [
-          "/var/lib/incus"
-          "/var/lib/docker"
-        ];
-        files = [
-          "/etc/ssh/ssh_host_ed25519_key"
-          "/etc/ssh/ssh_host_ed25519_key.pub"
-          "/etc/ssh/ssh_host_rsa_key"
-          "/etc/ssh/ssh_host_rsa_key.pub"
-        ];
-      };
+      environment.persistence."/persist".directories = [
+        "/var/lib/incus"
+        "/var/lib/docker"
+      ];
 
       age.secrets.cloudflare_api_key.file = ../../../secrets/cloudflare_api_key.age;
       services.cloudflare-ddns = {
