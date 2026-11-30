@@ -78,6 +78,7 @@
         RDP_ASKPASS="bash -c 'cat ${osConfig.age.secrets.winapps_rdp_password.path}'"
         RDP_FLAGS="/cert:ignore /nego"
         RDP_IP="192.168.122.225"
+        RDP_SCALE="150"
         WAFLAVOR="libvirt"
         APP_SCAN_TIMEOUT=120
         MULTIMON="true"
