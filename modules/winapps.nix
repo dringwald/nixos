@@ -10,12 +10,13 @@
         });
       };
       # Greeter session: the full Windows desktop over RDP, alone in Cage; signing out returns to the greeter
+      # x11 makes winapps pick xfreerdp, whose multimon is one window over all screens; Cage can't place SDL's window per screen
       windowsSession =
         (pkgs.writeTextDir "share/wayland-sessions/windows.desktop" ''
           [Desktop Entry]
           Name=Windows
           Comment=Full-screen Windows VM over RDP
-          Exec=${pkgs.cage}/bin/cage -- ${pkgs.coreutils}/bin/env XDG_SESSION_TYPE=wayland ${winapps}/bin/winapps windows
+          Exec=${pkgs.cage}/bin/cage -- ${pkgs.coreutils}/bin/env XDG_SESSION_TYPE=x11 ${winapps}/bin/winapps windows
           Type=Application
         '').overrideAttrs
           { passthru.providedSessions = [ "windows" ]; };
@@ -80,7 +81,7 @@
         RDP_IP="192.168.122.225"
         WAFLAVOR="libvirt"
         APP_SCAN_TIMEOUT=120
-        MULTIMON="true"
+        RDP_FLAGS_WINDOWS="/multimon /f"
         VM_NAME="LocalWindows"
         '';
 
