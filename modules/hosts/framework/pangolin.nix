@@ -12,7 +12,7 @@
         after = [ "network-online.target" ];
         script = ''
           export SUDO_USER=david SUDO_UID=$(id -u david) SUDO_GID=$(id -g david)
-          exec ${pkgs.pangolin-cli}/bin/pangolin up --attach --silent
+          exec ${pkgs.pangolin-cli}/bin/pangolin up --attach
         '';
         serviceConfig = {
           Restart = "on-failure";

@@ -6,10 +6,7 @@
         brave
         bitwarden-desktop
         nautilus
-        pangolin-cli
       ];
-      # pangolin-cli's machine fingerprint, which identifies this device to the server
-      environment.persistence."/persist".directories = [ "/etc/pangolin" ];
       services.gvfs.enable = true;
       programs.dconf.enable = true;
       fonts.packages = with pkgs; [
@@ -37,7 +34,6 @@
       ".config/BraveSoftware"
       ".config/Bitwarden"
       ".config/dconf"
-      ".config/pangolin"
     ];
   };
 }
