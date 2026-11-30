@@ -24,11 +24,14 @@ position = [1969, 0]
 position = [3889, 0]
 
 [layout]
-gap = 16
+gap = 0
 extent_presets = [0.333, 0.5, 0.667]
 
 [layout.scrolling]
 default_extent_fraction = 0.5
+
+[appearance]
+corner_radius = 0
 
 [appearance.blur]
 radius = 3
@@ -40,6 +43,7 @@ action = "overview-open"
 
 # Defining this table replaces Umbriel's built-in binds
 [keybinds]
+"Mod+E" = "spawn winapps explorer"
 "Mod+Shift+Slash" = "cheatsheet-toggle"
 "Mod+T" = "spawn ghostty"
 "Mod+D" = "spawn noctalia msg panel-toggle launcher"
@@ -77,9 +81,9 @@ action = "overview-open"
 "Mod+Shift+Down" = "workspace-move-down"
 
 "Mod+Shift+Ctrl+Left" = "column-move-to-output-left"
-"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
-"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
 "Mod+Shift+Ctrl+Right" = "column-move-to-output-right"
+"Mod+Shift+Ctrl+Up" = "column-move-to-output-up"
+"Mod+Shift+Ctrl+Down" = "column-move-to-output-down"
 
 "Mod+Home" = "column-focus-first"
 "Mod+End" = "column-focus-last"
