@@ -2,5 +2,19 @@
   "enabledMcpjsonServers": [
     "nixos"
   ],
-  "enableAllProjectMcpServers": true
+  "enableAllProjectMcpServers": true,
+  "permissions": {
+    "allow": [
+      "Bash(nix eval:*)",
+      "Bash(nix flake check:*)",
+      "Bash(nix shell .#nixosConfigurations.framework.pkgs.umbriel -c umbriel config validate:*)"
+    ]
+  },
+  "sandbox":{
+    "excludedCommands": [
+      "nix eval *",
+      "nix flake check *",
+      "nix shell .#nixosConfigurations.framework.pkgs.umbriel -c umbriel config validate"
+    ] 
+  }
 }

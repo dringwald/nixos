@@ -42,6 +42,7 @@ in
       "quiet"
       "udev.log_level=3"
     ];
+    boot.loader.timeout = 0;
 
     # Disk swapfile in @swap (see _disko.nix) is for hibernation; zram handles everyday swapping
     zramSwap.enable = true;
