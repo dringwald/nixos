@@ -27,7 +27,7 @@
         autoEnrollKeys = {
           enable = true;
           autoReboot = true;
-          includeFirmwareBuiltinKeys = true;
+          # The NUC firmware has no built-in default keys; the Microsoft keys (default) cover the GPU option ROM
         };
       };
 
