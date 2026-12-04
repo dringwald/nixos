@@ -27,7 +27,10 @@
   flake.modules.homeManager.desktop = {
     programs.ghostty = {
       enable = true;
-      settings.font-family = "SauceCodePro Nerd Font";
+      settings.font-family = [
+        "Iosevka"
+        "SauceCodePro Nerd Font"
+      ];
     };
 
     home.persistence."/persist".directories = [

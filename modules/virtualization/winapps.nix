@@ -11,18 +11,34 @@
       };
       # Greeter session: the full Windows desktop over RDP, alone in Cage; signing out returns to the greeter
       # x11 makes winapps pick xfreerdp, whose multimon is one window over all screens; Cage can't place SDL's window per screen
-      windowsSession =
-        (pkgs.writeTextDir "share/wayland-sessions/windows.desktop" ''
+      mkSession =
+        id: name: script:
+        (pkgs.writeTextDir "share/wayland-sessions/${id}.desktop" ''
           [Desktop Entry]
-          Name=Windows
+          Name=${name}
           Comment=Full-screen Windows VM over RDP
-          Exec=${pkgs.cage}/bin/cage -- ${pkgs.coreutils}/bin/env XDG_SESSION_TYPE=x11 ${winapps}/bin/winapps windows
+          Exec=${pkgs.cage}/bin/cage -- ${pkgs.writeShellScript id script}
           Type=Application
         '').overrideAttrs
-          { passthru.providedSessions = [ "windows" ]; };
+          { passthru.providedSessions = [ id ]; };
+      # WINAPPS_DESKTOP_SCALE is read by winapps.conf below
+      runWindows =
+        scale: "exec env XDG_SESSION_TYPE=x11 WINAPPS_DESKTOP_SCALE=${scale} ${winapps}/bin/winapps windows";
     in
     {
-      services.displayManager.sessionPackages = [ windowsSession ];
+      services.displayManager.sessionPackages = [
+        (mkSession "windows-laptop" "Windows Laptop" (runWindows "125"))
+        # Laptop panel off, the two 1080p screens at 100%, ordered by serial as in umbriel.toml
+        # Cage places outputs in plug order and xfreerdp copies that layout, so pin positions here
+        (mkSession "windows-work" "Windows Work" ''
+          randr=${pkgs.wlr-randr}/bin/wlr-randr
+          name() { $randr --json | ${pkgs.jq}/bin/jq -r --arg s "$1" '.[] | select(.serial == $s) | .name'; }
+          $randr --output eDP-1 --off \
+            --output "$(name F4LMQS013981)" --pos 0,0 \
+            --output "$(name EALMQS053412)" --pos 1920,0
+          ${runWindows "100"}
+        '')
+      ];
 
       virtualisation.libvirtd = {
         enable = true;
@@ -84,9 +100,11 @@
       xdg.configFile."winapps/winapps.conf".text = ''
         RDP_USER="david"
         RDP_ASKPASS="bash -c 'cat ${osConfig.age.secrets.winapps_rdp_password.path}'"
-        RDP_FLAGS="/cert:ignore /nego"
+        RDP_FLAGS="/cert:ignore /nego /network:lan"
         RDP_IP="192.168.122.225"
         RDP_SCALE="125"
+        # Greeter sessions set the full desktop's scale; apps keep RDP_SCALE
+        RDP_DESKTOP_SCALE="''${WINAPPS_DESKTOP_SCALE:-inherit}"
         WAFLAVOR="libvirt"
         APP_SCAN_TIMEOUT=120
         RDP_FLAGS_WINDOWS="/multimon /f"

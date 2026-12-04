@@ -14,7 +14,7 @@ in
     ];
   };
 
-  flake.modules.nixos.framework = {
+  flake.modules.nixos.framework = { pkgs, ... }: {
     imports = [
       inputs.disko.nixosModules.disko
       inputs.nixos-hardware.nixosModules.framework-16-7040-amd
@@ -49,6 +49,25 @@ in
     services.logind.settings.Login.HandleLidSwitch = "suspend-then-hibernate";
     systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
     services.upower.criticalPowerAction = "Hibernate";
+
+    # Performance profile on mains, balanced on battery; set at boot and on every plug/unplug
+    systemd.services.power-profile-ac = {
+      after = [ "power-profiles-daemon.service" ];
+      requires = [ "power-profiles-daemon.service" ];
+      wantedBy = [ "multi-user.target" ];
+      serviceConfig.Type = "oneshot";
+      path = [ pkgs.power-profiles-daemon ];
+      script = ''
+        if [ "$(cat /sys/class/power_supply/ACAD/online)" = 1 ]; then
+          powerprofilesctl set performance
+        else
+          powerprofilesctl set balanced
+        fi
+      '';
+    };
+    services.udev.extraRules = ''
+      SUBSYSTEM=="power_supply", KERNEL=="ACAD", RUN+="${pkgs.systemd}/bin/systemctl start --no-block power-profile-ac.service"
+    '';
 
     # Fingerprint unlocks sudo; Noctalia's lock screen talks to fprintd itself
     services.fprintd.enablePam = false;
