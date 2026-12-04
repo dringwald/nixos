@@ -75,11 +75,6 @@
       };
 
       environment.persistence."/persist".directories = [ "/var/lib/libvirt" ];
-      # New VM disk images skip btrfs copy-on-write
-      systemd.tmpfiles.rules = [
-        "d /var/lib/libvirt/images 0711 root root -"
-        "h /var/lib/libvirt/images - - - - +C"
-      ];
     };
 
   flake.modules.homeManager.winapps =
