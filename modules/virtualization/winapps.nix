@@ -37,7 +37,7 @@
       environment.systemPackages = [ winapps ];
 
       age.secrets.winapps_rdp_password = {
-        file = ../secrets/winapps_rdp_password.age;
+        file = ../../secrets/winapps_rdp_password.age;
         owner = "david";
       };
 
