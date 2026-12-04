@@ -28,6 +28,18 @@
         enable = true;
         qemu.swtpm.enable = true;
       };
+      # Re-defines the VM from the repo XML on every boot and rebuild; virt-manager edits are overwritten
+      systemd.services.libvirt-define-localwindows = {
+        after = [ "libvirtd.service" ];
+        requires = [ "libvirtd.service" ];
+        wantedBy = [ "multi-user.target" ];
+        restartTriggers = [ ./LocalWindows.xml ];
+        serviceConfig = {
+          Type = "oneshot";
+          RemainAfterExit = true;
+          ExecStart = "${pkgs.libvirt}/bin/virsh -c qemu:///system define ${./LocalWindows.xml}";
+        };
+      };
       programs.virt-manager.enable = true;
       users.users.david.extraGroups = [
         "libvirtd"
