@@ -55,14 +55,9 @@ menu = 700
 css = 700
 
 [buildPlans.Iosevka.widths.Normal]
-shape = 600
+shape = 548
 menu = 5
 css = "normal"
-
-[buildPlans.Iosevka.widths.SemiCondensed]
-shape = 548
-menu = 4
-css = "semi-condensed"
 
 [buildPlans.Iosevka.slopes.Upright]
 angle = 0
