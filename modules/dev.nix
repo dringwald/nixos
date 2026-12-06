@@ -3,7 +3,6 @@
     { pkgs, ... }:
     {
       environment.systemPackages = with pkgs; [
-        zed-editor
 	commitizen
 	prek
         # Claude Code's sandbox
@@ -55,8 +54,6 @@
           mode = "0700";
         }
         ".config/gh"
-        ".config/zed"
-        ".local/share/zed"
         ".local/share/uv"
       ];
     };
