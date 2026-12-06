@@ -6,6 +6,7 @@
     "usb_storage"
     "usbhid"
     "sd_mod"
+    "rtsx_pci_sdmmc"
   ];
   boot.kernelModules = [ "kvm-intel" ];
   # Includes the amdgpu firmware the RX 7900 XT needs

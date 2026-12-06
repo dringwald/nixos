@@ -7,8 +7,7 @@ in
 {
   disko.devices.disk.main = {
     type = "disk";
-    # Placeholder: set to the M.2 SSD's /dev/disk/by-id path during install (INSTALL.md)
-    device = "/dev/disk/by-id/CHANGEME";
+    device = "/dev/disk/by-id/nvme-PC_SN530_NVMe_WDC_256GB_21352D808710";
     content = {
       type = "gpt";
       partitions = {

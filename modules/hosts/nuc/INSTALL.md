@@ -77,12 +77,12 @@ Reboot and remove the USB stick. lanzaboote generates and enrolls the Secure Boo
 1. From the laptop, `ssh david@<nuc-ip>`. Check `bootctl status` shows Secure Boot enabled.
 2. Commit and push the `secrets/` change from `~/nixos`.
 3. Power on the eGPU and connect it. Enroll it so it's authorized on every boot: `boltctl list`, then `sudo boltctl enroll --policy auto <uuid>`.
-4. The GPU appears and Ollama starts. `journalctl -u ollama` should list the RX 7900 XT (ROCm, gfx1100), not just the CPU.
-5. Pull a model: `ollama pull <model>` (any model at ollama.com/library that fits in 20 GB VRAM; Home Assistant needs one that supports tools).
+4. The GPU appears and llama.cpp starts. `journalctl -u llama-cpp` should list the RX 7900 XT (ROCm, gfx1100), not just the CPU.
+5. On first start llama.cpp downloads the model set in `hf-repo` (about 16 GB) to `/var/lib/llama-cpp/hf`. Follow it with `journalctl -fu llama-cpp`. Home Assistant needs a model that supports tools.
 6. Give the NUC a fixed address with a DHCP reservation on the router.
 
-Home Assistant: add the Ollama integration with URL `http://<nuc-ip>:11434`. Other apps that speak the OpenAI API use `http://<nuc-ip>:11434/v1` with any API key.
+Clients use the OpenAI API at `http://<nuc-ip>:8080/v1` with any API key. llama.cpp has no Ollama API, so Home Assistant needs an integration that takes a custom OpenAI base URL (e.g. Extended OpenAI Conversation from HACS) instead of the Ollama integration.
 
-The API has no authentication. Anything on the LAN can use it, so don't forward port 11434 on the router.
+The API has no authentication. Anything on the LAN can use it, so don't forward port 8080 on the router.
 
-If the eGPU was off or unplugged at boot, Ollama starts when it appears. If Ollama still runs on the CPU, `sudo systemctl restart ollama`.
+If the eGPU was off or unplugged at boot, llama.cpp starts when it appears. If it still runs on the CPU, `sudo systemctl restart llama-cpp`.
