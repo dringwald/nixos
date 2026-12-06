@@ -32,10 +32,6 @@ in
                 mountpoint = "/";
                 mountOptions = btrfsOptions;
               };
-              "@home" = {
-                mountpoint = "/home";
-                mountOptions = btrfsOptions;
-              };
               "@nix" = {
                 mountpoint = "/nix";
                 mountOptions = btrfsOptions;

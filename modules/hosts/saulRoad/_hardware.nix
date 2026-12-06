@@ -19,12 +19,6 @@
       options = [ "subvol=@root" "compress=zstd" "noatime" ];
     };
 
-  fileSystems."/home" =
-    { device = "/dev/disk/by-uuid/1a642cfb-a798-4261-b131-23501e689afc";
-      fsType = "btrfs";
-      options = [ "subvol=@home" "compress=zstd" "noatime" ];
-    };
-
   fileSystems."/nix" =
     { device = "/dev/disk/by-uuid/1a642cfb-a798-4261-b131-23501e689afc";
       fsType = "btrfs";

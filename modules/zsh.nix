@@ -1,13 +1,13 @@
 {
   flake.modules.nixos.base =
-    { config, pkgs, ... }:
+    { pkgs, ... }:
     {
       users.users.david.shell = pkgs.zsh;
       programs.zsh = {
         enable = true;
-        # On home-manager hosts, its zsh runs compinit after adding plugin completions
-        enableGlobalCompInit = !(config ? home-manager);
-        # History in a directory so framework can persist it (zsh saves by renaming over the file)
+        # Home-manager's zsh runs compinit after adding plugin completions
+        enableGlobalCompInit = false;
+        # History in a directory so it can be persisted (zsh saves by renaming over the file)
         histFile = "$HOME/.local/state/zsh/history";
         interactiveShellInit = ''[[ -d ''${HISTFILE:h} ]] || mkdir -p ''${HISTFILE:h}'';
       };

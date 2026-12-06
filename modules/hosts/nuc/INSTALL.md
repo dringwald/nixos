@@ -52,7 +52,7 @@ Compare `nixos-generate-config --show-hardware-config --no-filesystems` with `_h
 
 ### Persisted files
 
-`/home` is its own subvolume and survives reboots, so the repo lives in `~/nixos` like on saulRoad.
+`/home` is wiped with the root, so the repo goes in the persisted `~/dev/nixos`.
 
 ```sh
 sudo install -d -m 755 /mnt/persist/etc/ssh
@@ -60,8 +60,8 @@ sudo install -m 600 /tmp/ssh_host_ed25519_key /mnt/persist/etc/ssh/
 sudo install -m 644 /tmp/ssh_host_ed25519_key.pub /mnt/persist/etc/ssh/
 sudo systemd-machine-id-setup --root=/mnt/persist
 
-sudo install -d -o 1000 -g 100 -m 700 /mnt/home/david
-sudo cp -a . /mnt/home/david/nixos && sudo chown -R 1000:100 /mnt/home/david/nixos
+sudo install -d -o 1000 -g 100 -m 700 /mnt/persist/home/david /mnt/persist/home/david/dev
+sudo cp -a . /mnt/persist/home/david/dev/nixos && sudo chown -R 1000:100 /mnt/persist/home/david/dev
 ```
 
 ### Install
@@ -75,7 +75,7 @@ Reboot and remove the USB stick. lanzaboote generates and enrolls the Secure Boo
 ## 3. First boot
 
 1. From the laptop, `ssh david@<nuc-ip>`. Check `bootctl status` shows Secure Boot enabled.
-2. Commit and push the `secrets/` change from `~/nixos`.
+2. Commit and push the `secrets/` change from `~/dev/nixos`.
 3. Power on the eGPU and connect it. Enroll it so it's authorized on every boot: `boltctl list`, then `sudo boltctl enroll --policy auto <uuid>`.
 4. The GPU appears and llama.cpp starts. `journalctl -u llama-cpp` should list the RX 7900 XT (ROCm, gfx1100), not just the CPU.
 5. On first start llama.cpp downloads the model set in `hf-repo` (about 16 GB) to `/var/lib/llama-cpp/hf`. Follow it with `journalctl -fu llama-cpp`. Home Assistant needs a model that supports tools.

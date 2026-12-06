@@ -21,7 +21,7 @@
     };
 
   flake.modules.homeManager.dev =
-    { config, ... }:
+    { ... }:
     {
       programs.git = {
         enable = true;
@@ -32,8 +32,6 @@
       };
       programs.gh.enable = true;
 
-      # All Claude Code state, including .claude.json, lives in this persisted folder
-      home.sessionVariables.CLAUDE_CONFIG_DIR = "${config.home.homeDirectory}/.claude";
       programs.claude-code = {
         enable = true;
         package = null; # installed by base
@@ -49,10 +47,6 @@
       };
 
       home.persistence."/persist".directories = [
-        {
-          directory = ".claude";
-          mode = "0700";
-        }
         ".config/gh"
         ".local/share/uv"
       ];

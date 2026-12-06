@@ -18,7 +18,6 @@ in
     imports = [
       inputs.disko.nixosModules.disko
       inputs.nixos-hardware.nixosModules.framework-16-7040-amd
-      inputs.home-manager.nixosModules.home-manager
       ./_disko.nix
       ./_hardware.nix
     ];
@@ -86,23 +85,12 @@ in
       "/var/lib/power-profiles-daemon"
     ];
 
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      backupFileExtension = "hm-backup";
-      users.david = {
-        imports = with hm; [
-          base
-          desktop
-          dev
-          gaming
-          winapps
-        ];
-        home.stateVersion = "26.11";
-        # HM master lags nixos-unstable's version bump; both track unstable, so the mismatch is expected
-        home.enableNixpkgsReleaseCheck = false;
-      };
-    };
+    home-manager.users.david.imports = with hm; [
+      desktop
+      dev
+      gaming
+      winapps
+    ];
 
     system.stateVersion = "26.11";
   };
