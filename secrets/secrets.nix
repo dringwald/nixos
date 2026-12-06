@@ -23,8 +23,12 @@ in
     david
     saulRoad
   ];
-  "winapps_rdp_password.age".publicKeys = [ 
+  "winapps_rdp_password.age".publicKeys = [
     david
     framework
+  ];
+  "pangolin_site.age".publicKeys = [
+    david
+    nuc
   ];
 }

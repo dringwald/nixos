@@ -9,7 +9,7 @@
   };
 
   flake.modules.nixos.nuc =
-    { lib, pkgs, ... }:
+    { config, lib, pkgs, ... }:
     {
       imports = [
         inputs.disko.nixosModules.disko
@@ -26,6 +26,8 @@
         pkgs.llama-cpp-rocm
         # Hugging Face CLI (hf) for downloading models and managing the cache
         pkgs.python3Packages.huggingface-hub
+        # Pangolin CLI, which also runs the site tunnel below
+        pkgs.pangolin-cli
       ];
 
       networking.hostName = "nuc";
@@ -47,14 +49,14 @@
       # Manages Thunderbolt devices; the eGPU itself is authorized by the udev rule below
       services.hardware.bolt.enable = true;
 
-      # OpenAI-compatible LLM API for Home Assistant and other LAN apps on the RX 7900 XT.
+      # OpenAI-compatible LLM API on the RX 7900 XT, reached only through the Pangolin site tunnel.
       # Serves one model, downloaded from Hugging Face on first start.
       services.llama-cpp = {
         enable = true;
         package = pkgs.llama-cpp-rocm;
-        openFirewall = true;
         settings = {
-          host = "0.0.0.0";
+          # Loopback only; Newt proxies the Pangolin resource to it from this host
+          host = "127.0.0.1";
           hf-repo = "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_M";
           ctx-size = 65536;
           parallel = 1;
@@ -87,6 +89,25 @@
         serviceConfig.SupplementaryGroups = [ "render" ];
         # Keeps -hf downloads in the persisted state dir instead of the wiped /var/cache
         serviceConfig.Environment = lib.mkForce [ "LLAMA_CACHE=/var/lib/llama-cpp/hf" ];
+      };
+
+      # Pangolin site (Newt), the same unit `pangolin service install site` writes.
+      # The secret holds SITE_ID, SITE_SECRET and PANGOLIN_ENDPOINT.
+      age.secrets.pangolin_site.file = ../../../secrets/pangolin_site.age;
+      systemd.services.pangolin-site = {
+        description = "Pangolin site (Newt)";
+        wants = [ "network-online.target" ];
+        after = [ "network-online.target" ];
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          EnvironmentFile = config.age.secrets.pangolin_site.path;
+          ExecStart = "${lib.getExe pkgs.pangolin-cli} up site";
+          Restart = "always";
+          # Slow enough to stay under systemd's start limit, so an unreachable server is retried forever
+          RestartSec = 10;
+          UMask = "0077";
+          PrivateTmp = true;
+        };
       };
 
       environment.persistence."/persist".directories = [
