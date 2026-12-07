@@ -1,6 +1,6 @@
-# Migrating nuc and saulRoad to a wiped /home
+# Migrating chadley and saulRoad to a wiped /home
 
-`/home` no longer has its own `@home` subvolume on nuc and saulRoad. It sits on the root and is wiped on every boot. Only the paths listed in `home.persistence."/persist"` survive. Run these steps on each server before you deploy this change.
+`/home` no longer has its own `@home` subvolume on chadley and saulRoad. It sits on the root and is wiped on every boot. Only the paths listed in `home.persistence."/persist"` survive. Run these steps on each server before you deploy this change.
 
 ## 1. Copy persisted files into /persist
 
@@ -11,7 +11,7 @@ cd ~ && sudo install -d -o david -g users -m 700 /persist/home/david
 sudo cp -a --parents dev .ssh .claude .local/state/zsh .local/share/zoxide /persist/home/david/   # drop any that don't exist
 ```
 
-Check the home folder for anything else you want to keep. On saulRoad, look for the docker compose files. On the nuc, models downloaded with `hf` are in `~/.cache/huggingface`. Move those under `~/dev` or add a persistence entry for them.
+Check the home folder for anything else you want to keep. On saulRoad, look for the docker compose files. On chadley, models downloaded with `hf` are in `~/.cache/huggingface`. Move those under `~/dev` or add a persistence entry for them.
 
 ## 2. Deploy and reboot
 

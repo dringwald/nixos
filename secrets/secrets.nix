@@ -6,14 +6,14 @@ let
   # Host keys (/persist/etc/ssh/ssh_host_ed25519_key.pub)
   saulRoad = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHAa5c5XzIU37ZiT00rtt6t5hmySztQ6YC7zSFR9N9i+ root@saulRoad";
   framework = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINJ+Jv6xMpHrAOSFuELfiRTAJ15ob5NwT631PoSTI12V root@framework";
-  nuc = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDCMYaIJ6rkU3XCzlCkrNgnQDHg1cvbvkdBl7344nt3+ root@nuc";
+  chadley = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDCMYaIJ6rkU3XCzlCkrNgnQDHg1cvbvkdBl7344nt3+ root@nuc";
 in
 {
   "userpassword.age".publicKeys = [
     david
     saulRoad
     framework
-    nuc
+    chadley
   ];
   "cloudflare_api_key.age".publicKeys = [
     david
@@ -29,6 +29,6 @@ in
   ];
   "pangolin_site.age".publicKeys = [
     david
-    nuc
+    chadley
   ];
 }

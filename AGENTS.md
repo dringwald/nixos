@@ -4,7 +4,7 @@ Flake for David's machines, tracking nixos-unstable:
 
 - `saulRoad`: headless home server (HP EliteDesk 800 G5 Mini). Runs Incus, Docker, NUT and Cloudflare DDNS.
 - `framework`: Framework 16 laptop (Ryzen 7 7840HS). LUKS, hibernation, Umbriel + Noctalia, Steam, WinApps. Reinstalling or setting up a new disk: follow `modules/hosts/framework/INSTALL.md`.
-- `nuc`: headless LLM server (Intel NUC8i3BEK, 8 GB RAM) with an RX 7900 XT eGPU over Thunderbolt. Runs llama.cpp (llama-server, ROCm) for Home Assistant and other LAN apps. Installing: follow `modules/hosts/nuc/INSTALL.md`.
+- `chadley`: headless LLM server (Intel NUC8i3BEK, 8 GB RAM) with an RX 7900 XT eGPU over Thunderbolt. Runs llama.cpp (llama-server, ROCm) for Home Assistant and other LAN apps. Installing: follow `modules/hosts/chadley/INSTALL.md`.
 
 ## Layout
 

@@ -1,14 +1,14 @@
 { config, inputs, ... }:
 {
-  flake.nixosConfigurations.nuc = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.chadley = inputs.nixpkgs.lib.nixosSystem {
     modules = with config.flake.modules.nixos; [
       base
-      nuc
+      chadley
       server
     ];
   };
 
-  flake.modules.nixos.nuc =
+  flake.modules.nixos.chadley =
     { config, lib, pkgs, ... }:
     {
       imports = [
@@ -30,7 +30,7 @@
         pkgs.pangolin-cli
       ];
 
-      networking.hostName = "nuc";
+      networking.hostName = "chadley";
 
       networking.networkmanager.enable = true;
       users.users.david.extraGroups = [ "networkmanager" ];
